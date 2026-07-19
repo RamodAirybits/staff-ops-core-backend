@@ -1,0 +1,95 @@
+[
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_assets"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_attendance"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_biometric_devices"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_biometric_templates"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_biometric_users"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_checkinout"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_deductions"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_employee_requests"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_employees"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_fixed_allowances"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_gate_passes"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_holidays"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_leave_allocations"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_leave_requests"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_notifications"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_num_run"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_num_run_deil"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_ot_records"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_projects"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_promotion_plans"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_repayment_installments"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_repayment_plans"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_salary_approvals"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_sch_class"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_shifts"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_tasks"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_team_members"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_teams"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_user_of_run"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_users"
+  },
+  {
+    "Tables_in_flint_hr (tbl_%)": "tbl_variable_allowances"
+  }
+]
