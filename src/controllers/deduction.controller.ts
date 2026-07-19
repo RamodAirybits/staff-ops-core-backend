@@ -88,7 +88,7 @@ export async function toggleWaiveLate(req: Request, res: Response) {
     const { employeeId, monthKey } = req.params;
     const { waive, late_minutes, late_deduction } = req.body;
     const result = await deductionService.toggleWaiveLate(
-      employeeId, monthKey, !!waive,
+      employeeId as string, monthKey as string, !!waive,
       Number(late_minutes) || 0,
       Number(late_deduction) || 0
     );

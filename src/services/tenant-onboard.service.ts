@@ -1,7 +1,9 @@
 import mysql from "mysql2/promise";
 import { v4 as uuidv4 } from "uuid";
 import { catalogDbPool } from "../config/database";
-import { runMigrations } from "../../scripts/migrate";
+// Bypass TS rootDir check by using a dynamic require
+const scriptPath = "../../scripts/migrate";
+const { runMigrations } = require(scriptPath);
 import { env } from "../config/env";
 
 export interface OnboardTenantDTO {

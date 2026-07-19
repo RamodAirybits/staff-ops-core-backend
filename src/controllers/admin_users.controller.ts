@@ -1,7 +1,9 @@
 import { Request, Response } from "express";
 import bcrypt from "bcryptjs";
 import { dbPool } from "../config/database";
-
+import { spawn } from "child_process";
+import { env } from "../config/env";
+import zlib from "zlib";
 function parseModuleAccess(value: any): string[] {
   if (!value) return [];
   if (Array.isArray(value)) return value.map(String);
@@ -168,9 +170,9 @@ export const getAdminDashboardStats = async (req: Request, res: Response): Promi
 
     res.json({
       stats: {
-        totalTenants: tenants[0]?.count || 0,
+        totalTenants: (tenants as any[])[0]?.count || 0,
         totalMrr: 0, // Implement MRR logic based on plan_tier in tenants
-        totalEmployees: employees[0]?.count || 0,
+        totalEmployees: (employees as any[])[0]?.count || 0,
         activeSessions: 1
       },
       recentAuditLogs
@@ -181,3 +183,57 @@ export const getAdminDashboardStats = async (req: Request, res: Response): Promi
   }
 };
 
+export const downloadDatabaseBackup = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const now = new Date();
+    // Format: YYYY-MM-DD_HH-MM-SS
+    const datePart = now.toISOString().split('T')[0];
+    const timePart = now.toTimeString().split(' ')[0].replace(/:/g, '-');
+    const filename = `backup_${datePart}_${timePart}.backup`;
+
+    res.setHeader("Content-Type", "application/gzip");
+    res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+
+    // Get list of databases to exclude heavy system schemas
+    const [rows] = await dbPool.execute("SHOW DATABASES");
+    const allDbs = (rows as any[]).map(row => row.Database);
+    const excludeDbs = ['information_schema', 'mysql', 'performance_schema', 'sys'];
+    const dbsToDump = allDbs.filter(db => !excludeDbs.includes(db));
+
+    const dump = spawn("mysqldump", [
+      "-h", env.db.host,
+      "-P", env.db.port.toString(),
+      "-u", env.db.user,
+      `--password=${env.db.password}`,
+      "--databases", ...dbsToDump
+    ]);
+
+    const gzip = zlib.createGzip();
+    dump.stdout.pipe(gzip).pipe(res);
+
+    dump.stderr.on("data", (data) => {
+      console.error(`mysqldump stderr: ${data}`);
+    });
+
+    dump.on("error", (error) => {
+      console.error("mysqldump process error:", error);
+      if (!res.headersSent) {
+        res.status(500).json({ error: "Failed to generate backup" });
+      }
+    });
+
+    dump.on("close", (code) => {
+      if (code !== 0) {
+        console.error(`mysqldump process exited with code ${code}`);
+        if (!res.headersSent) {
+          res.status(500).end();
+        }
+      }
+    });
+  } catch (error) {
+    console.error("Backup generation error:", error);
+    if (!res.headersSent) {
+      res.status(500).json({ error: "Internal server error" });
+    }
+  }
+};
