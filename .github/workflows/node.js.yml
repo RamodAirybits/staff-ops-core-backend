@@ -1,4 +1,4 @@
-name: Frontend Deploy
+name: Backend Deploy
 
 on:
   push:
@@ -21,19 +21,26 @@ jobs:
     - name: Install Dependencies
       run: npm install
 
-    - name: Build Frontend
+    - name: Build Backend
       run: npm run build
 
     - name: Deploy to IIS
       shell: powershell
       run: |
-        $source = "${{ github.workspace }}\dist"
+        $source = "${{ github.workspace }}"
         $destination = "C:\inetpub\wwwroot\staffcorebe"
 
         Stop-WebAppPool -Name "staffcorebe"
 
-        Remove-Item "$destination\*" -Recurse -Force
+        # Copy compiled files over safely (without deleting the whole folder!)
+        Copy-Item "$source\dist\*" $destination -Recurse -Force
+        
+        # Copy package files so npm install can run
+        Copy-Item "$source\package.json" $destination -Force
+        Copy-Item "$source\package-lock.json" $destination -Force
 
-        Copy-Item "$source\*" $destination -Recurse -Force
+        # Install dependencies on the server
+        Set-Location $destination
+        npm install --production
 
         Start-WebAppPool -Name "staffcorebe"
